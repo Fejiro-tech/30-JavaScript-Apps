@@ -1,0 +1,362 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.6), transparent), url(images/bitc.jpg);
+    background-position: center;
+    background-size: cover;
+    padding: 0 5%;
+    color: #fff;
+}
+
+p {
+    /* display: block; */
+    /* text-wrap: wrap; */
+  }
+  
+.live-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: red;
+    border-radius: 50%;
+    margin-right: 8px;
+    margin-top: 6px; /* centers dot vertically */
+    animation: blink 1s infinite;
+}
+
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+
+.indicator {
+  display: flex;
+  align-items: flex-start;
+}
+
+strong {
+    color: #ff9800; /* highlight keywords */
+}
+
+nav {
+    width: 100%;
+    padding: 15px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    width: 40px;
+    cursor: pointer;
+    clip-path: circle(50% at 50% 50%);
+    object-fit: cover;
+    
+}
+
+nav ul {
+    flex: 1;
+    display: none;
+    /* background-color: red; */
+    /* font-weight: 600; */
+    /* text-align: right; */
+    
+
+}
+
+nav ul li {
+    display: inline-block;
+    /* margin: 20px 8px; */
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    /* font-size: 14px; */
+    /* font-weight: 600; */
+}
+
+nav .btn {
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #fff;
+    padding: 4px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: none;
+    /* font-weight: 600; */
+}
+
+
+.content {
+    margin-top: 20%;
+    text-align: left;
+}
+
+.content h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    text-align: center;
+    
+}
+
+.section {
+    margin-top: 8%;
+}
+
+.section h2 span {
+    color: #ff960b;
+}
+
+.section h2 {
+    font-size: 66x;
+    margin-bottom: 15px;
+}
+
+#about div {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+#about div ul li {
+    margin-top: 10px;
+    line-height: 20px;
+}
+
+.content h1 span {
+    color: #ff960b;
+}
+
+.content p,
+.section p {
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.content .btn {
+    display: inline-block;
+    margin-top: 20px;
+    background: #ff960b;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+.coin-list {
+    display: flex; /* remove absolute so it flows naturally */
+    margin-top: 30px;
+    flex-direction: row;
+    
+    align-items: center;
+ /* stack vertically on mobile */
+  
+}
+
+.coin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin: 0 8px;
+    color: #ff960b;
+    border: 1px solid #fff;
+    padding: 10px 0;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 40px;
+}
+
+.coin img {
+    width: 30px;
+    margin-right: 10px;
+}
+
+.coin h3 {
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.hamburger {
+    cursor: pointer;
+    color: #ff9800;
+    font-size: 24px;
+}
+
+#closeIcon {
+    font-size: 24px;
+}
+
+
+/* Show menu when nav has .active */
+nav.active ul {
+
+    display: flex;
+    flex-direction: column;
+    background: rgba(14, 3, 53, 0.95); /* dark overlay */
+    backdrop-filter: blur(6px); 
+    position: fixed;       
+    top: 0;                
+    right: 0;           
+    width: 300px;         
+    height: 100vh;        
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 0;      
+    z-index: 1000;     
+    /* transition: right 0.3s ease;     */
+}
+
+nav.active ul li {
+    display: block;
+    margin-top: 60px;
+    
+}
+
+/* Overlay for blur */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(6px); 
+    background: rgba(0, 0, 0, 0.2); /* dim effect */
+    z-index: 900; /* sits below sidebar */
+    display: none; /* hidden initially */
+}
+  
+  /* Show overlay when active */
+  .overlay.active {
+    display: block;
+}
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .container {
+      padding: 0 7%;
+    }
+
+    .content {
+        margin-top: 15%;
+        text-align: left;
+    }
+
+    .content h1 {
+      font-size: 48px;
+      text-align: left;
+    }
+  
+    .coin-list {
+      flex-direction: row;
+      justify-content: center;
+      margin-top: 50px;
+    }
+  
+    .coin {
+
+        font-size: 12px;
+        padding: 12px 18px;
+        width: 200px;
+    
+    }
+
+    /* nav {
+        padding: 10px 0;
+    } */
+    .logo {
+        width: 50px;
+    }
+    nav ul {
+        display: none;
+    }
+/*     
+    nav ul li {
+        margin: 10px 15px;
+    }
+     */
+    nav ul li a {
+        font-size: 16px;
+        font-weight: 600;
+    }
+    
+    nav .btn {
+        padding: 6px 16px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+
+}
+  
+@media (min-width: 1024px) {
+    .container {
+      padding: 0 7%;
+    }
+  
+    .content {
+        margin-top: 12%;
+        text-align: left;
+    }
+    .content h1 {
+      font-size: 88px;
+      text-align: left;
+    }
+  
+    .coin-list {
+      position: absolute;
+      right: 10%;
+      bottom: 50px;
+      flex-direction: row;
+    }
+
+    .coin {
+        margin: 0 10px;
+        width: 250px;
+    }
+  
+    nav {
+        padding: 20px 0;
+    }
+    
+    .logo {
+        width: 60px;
+    }
+    
+    nav ul {
+        display: block;
+    }
+    nav ul li {
+        margin: 10px 15px;
+    }
+    
+    nav ul li a {
+        font-size: 18px;
+    }
+    
+    nav .btn {
+        padding: 8px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        display: block;
+    }
+      
+    .hamburger {
+        display: none;
+    }
+
+    #closeIcon {
+        display: none;
+    }
+
+}

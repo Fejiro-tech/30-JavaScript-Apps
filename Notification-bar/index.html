@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toast Notification</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/f6a4377ffb.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div class="buttons">
+        <button onclick="showToast(successMsg)">Success</button>
+        <button onclick="showToast(errorMsg)">Error</button>
+        <button onclick="showToast(invalidMsg)">Invalid</button>
+    </div>
+
+    <div id="toastBox"> <!-- Container for all toast messages -->
+
+    </div>
+
+
+    <script>
+
+        // Get the container where toasts will appear
+        let toastBox = document.getElementById("toastBox")
+
+        let successMsg = '<i class="fa-solid fa-circle-check"></i> Successfully submitted';
+        let errorMsg = '<i class="fa-solid fa-circle-xmark"></i> Please fix the error!';
+        let invalidMsg = '<i class="fa-solid fa-circle-exclamation"></i> Invalid input, check again';
+
+        function showToast(msg) {
+
+            // Create a new div for the toast
+            let toast = document.createElement("div");
+            toast.classList.add("toast");
+
+            // Set the message content (with icons)
+            toast.innerHTML = msg;
+
+            // Add the toast div to the toast container
+            toastBox.appendChild(toast);
+
+            // Add extra classes based on the message
+            if(msg.includes("error")) {
+                toast.classList.add("error") //red style
+            }
+            if(msg.includes("Invalid")) {
+                toast.classList.add("invalid") //orange
+            }
+
+            // Automatically remove the toast after 6 seconds
+            setTimeout(() => {
+                toast.remove();
+            }, 6000);
+        }
+
+    </script>
+    
+</body>
+</html>

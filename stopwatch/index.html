@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <div class="stopwatch">
+        <h1 id="displayTime">00:00:00</h1>
+        <div class="buttons">
+            <img src="images/stop.png" onclick="watchStop()">
+            <img src="images/start.png" onclick="watchStart()">
+            <img src="images/reset.png" onclick="watchReset()">
+        </div>
+        
+    </div>
+
+
+    <script>
+
+        // Variables for tracking time
+        let [seconds, minutes, hours] = [0, 0, 0];
+        let displayTime = document.getElementById("displayTime");
+
+        // Variable to store setInterval reference (for starting/stopping)
+        let timer = null;
+
+        function stopwatch() {
+
+            // increase seconds every time function runs
+            seconds++;
+
+             // If seconds reach 60, reset and increase minutes by 1
+            if(seconds == 60) {
+                seconds = 0;
+                minutes++;
+
+                // If minutes reach 60, reset and increase hours
+                if(minutes == 60) {
+                    minutes = 0;
+                    hours++;
+                }
+            }
+
+            // Add "0" in front if less than 10 (e.g. 5 - 05)
+            let h = hours < 10 ? "0" + hours : hours;
+            let m = minutes < 10 ? "0" + minutes : minutes;
+            let s = seconds < 10 ? "0" + seconds : seconds;
+
+            // Update stopwatch display
+            displayTime.innerHTML = h +":"+ m +":"+ s;
+        }
+
+        function watchStart() {
+            if(timer !== null) {
+                clearInterval(timer); // Prevent multiple timers running
+            }
+            timer = setInterval(stopwatch, 1000); // Run stopwatch() every 1s
+        }
+
+        // Stop/pause the stopwatch
+        function watchStop() {
+            clearInterval(timer); // Clear the interval (pause)
+        }
+
+        // Reset the stopwatch
+        function watchReset() {
+            clearInterval(timer); // Stop interval
+            [seconds, minutes, hours] = [0, 0, 0]; // Reset time values
+            displayTime.innerHTML = "00:00:00"; // Reset display
+        }
+
+    </script>
+    
+</body>
+</html>

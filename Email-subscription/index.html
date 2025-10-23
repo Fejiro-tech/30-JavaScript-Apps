@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe Form To Google Sheet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="hero">
+        <h3>Coming Soon!</h3>
+        <h1>OurBrand New <br>Website Is On It's Way</h1>
+        <p>Subscribe for more details.</p>
+        <form name="submit-to-google-sheet">
+            <input type="email" name="Email" placeholder="Your email id" required>
+            <button type="submit"><img src="images/send-icon.png" width="30px"></button>
+        </form>
+        <span id="msg"></span> <!-- Msg area (for success or error msg) -->
+    </div>
+
+
+      
+    <script>
+
+        // Google Apps Script Web App URL (handles saving to Google Sheets)
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzQbvd7XGVfdQfwQ-4oDYQ8ysa8ex28v3t8OK2ZyGot_FTCA8aX3-i37qgu-S3wn1A/exec';
+        const form = document.forms['submit-to-google-sheet'];
+        const msg = document.getElementById("msg");
+
+        form.addEventListener('submit', e => {
+            e.preventDefault()
+
+            // Send form data to Google Apps Script
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    // Show success message
+                    msg.innerHTML = 'Thank You For Subscribing!';
+
+                    // Hide the message after 5 seconds
+                    setTimeout(() => {
+                        msg.innerHTML = "";
+                    }, 5000)
+
+                    form.reset(); // Reset form (clear input field)
+                })
+                .catch(error => console.error('Error!', error.message))
+        })
+
+   
+    </script>
+</body>
+</html>

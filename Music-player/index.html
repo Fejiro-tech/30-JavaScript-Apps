@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/f6a4377ffb.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="music-player">
+            <nav>
+                <div class="circle">
+                    <i class="fa-solid fa-angle-left"></i>
+                </div>
+                <div class="circle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                
+            </nav>
+
+            <img src="images/468-thumbnail.png" class="song-img">
+            <h1>Despacito</h1>
+            <p>Luis Fonsi Ft. Puerto Rican</p>
+
+            <audio id="song">
+                <source src="" type="audio/mpeg">
+            </audio>
+
+            <input type="range" value="0" id="progress">
+
+            <div class="controls">
+                <div>
+                    <i class="fa-solid fa-backward"></i>
+                </div>
+
+                <div onclick="playPause()">
+                    <i class="fa-solid fa-play" id="crtlIcon"></i>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-forward"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let progress = document.getElementById("progress"); // slider input
+        let song = document.getElementById("song");     // audio element
+        let crtlICon = document.getElementById("crtlIcon"); // play/pause icon
+
+
+        song.onloadedmetadata = function() {
+            progress.max = song.duration;  // set slider max to song length (in seconds)
+            progress.value = song.currentTime; // set slider start position (0 at beginning)
+        }
+
+        // Function to toggle play/pause
+        function playPause() {
+
+            // If icon shows pause, song is playing, pause it
+            if(crtlICon.classList.contains("fa-pause")) {
+                song.pause();
+                crtlICon.classList.remove("fa-pause"); // remove pause icon
+                crtlICon.classList.add("fa-play");      // show play icon
+
+            }
+            else {
+                // If icon shows play, song is paused, play it
+                song.play();
+                crtlICon.classList.add("fa-pause");  // show pause icon
+                crtlICon.classList.remove("fa-play");  // remove play icon
+
+            }
+        }
+
+        // If song is playing, update progress bar every 500ms
+        if(song.play()) {
+            setInterval(()=> {
+                progress.value = song.currentTime; // move slider with song time
+
+            }, 500)
+        }
+
+        // When user moves the progress bar
+        progress.onchange = function() {
+            song.play();  // ensure song is playing after seek
+            song.currentTime = progress.value;  // jump to chosen time
+            crtlICon.classList.add("fa-pause");  // switch to pause icon
+            crtlICon.classList.remove("fa-play");   // hide play icon
+        }
+
+    </script>
+    
+</body>
+</html>

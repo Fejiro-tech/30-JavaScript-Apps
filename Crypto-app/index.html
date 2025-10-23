@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptocurrency Website Design</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/f6a4377ffb.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="container">
+
+        <nav>
+            <img src="images/btcicon.webp" class="logo" id="homeBtn">
+            <ul id="closeSidebar">
+                <i class="fa-regular fa-circle-xmark" id="closeIcon"></i>
+                <li><a href="#" id="marketBtn">Market</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#" >White Papers</a></li>
+                <li><a href="#" id="aboutBtn">About Us</a></li>
+                
+            </ul>
+            <a href="#" class="btn">EN</a>
+
+            <div class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+
+        <!-- sections -->
+
+        <div id="home" class="section">
+    
+            <div class="content">
+                <h1>BUY & <br>SELL <span>Crypto</span></h1>
+                <p class="indicator">
+                    <span class="live-indicator"></span> 
+                    <span class="live-text">
+                        Stay ahead of the market with our <strong>live crypto tracker</strong>. <br>
+                        Get real-time prices for <strong>Bitcoin</strong>, <strong>Ethereum</strong>, <strong>Dogecoin</strong> and more — updated every second.
+                    </span>
+                </p>
+                <a href="#" class="btn">EXPLORE NORE</a>
+            </div>
+    
+            <div class="coin-list">
+                <div class="coin">
+                    <img src="images/bitcoin.png">
+                    <div>
+                        <h3>$ <span id="bitcoin"></span></h3>
+                        <p>Bitcoin</p>
+                    
+                    </div>
+                </div>
+                <div class="coin">
+                    <img src="images/ethereum.png">
+                    <div>
+                        <h3>$ <span id="ethereum"></span></h3>
+                        <p>Ethereum</p>
+                    </div>
+                </div>
+                <div class="coin">
+                    <img src="images/dogecoin.png">
+                    <div>
+                        <h3>$ <span id="dogecoin"></span></h3>
+                        <p>Dogecoin</p>
+                    </div>
+                </div>
+            </div>
+    
+        </div>
+
+        <div id="about" class="section" style="display: none;">
+            <h2>About Our <br> <span>Crypto Tracker</span></h2> <br>
+            <p>
+              Welcome to our <strong>Live Cryptocurrency Tracker</strong> — your one-stop platform 
+              to stay updated with real-time crypto prices.  
+            </p>
+            <p>
+              Powered by the <strong>CoinGecko API</strong>, our app fetches live data for popular 
+              coins like Bitcoin, Ethereum, and Dogecoin, <br> so you can make informed decisions 
+              without delays.
+            </p> 
+
+            <div>
+              <h3>💡 Features:</h3>  
+              <ul>
+                <li>📈 Real-time price updates every few seconds</li>
+                <li>💻 Works on desktop and mobile devices</li>
+                <li>🔎 Easy-to-use and beginner-friendly</li>
+              </ul>
+            </div> <br>
+            <p>
+              Whether you're a trader, investor, or just curious about crypto, 
+              this tracker helps you<strong> stay ahead of the market</strong>.
+            </p>
+        </div>
+
+        <div id="market" class="section" style="display: none;">
+            <h1>Market</h1>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
